@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="EmocionesCaninasMoodPaw.PerrosPage"
+             Title="Mis Perros">
+
+    <Grid RowDefinitions="Auto,*" Padding="15" RowSpacing="15">
+
+        <!-- Formulario de entrada -->
+        <Frame Grid.Row="0" CornerRadius="10" Padding="15" BackgroundColor="White" HasShadow="True">
+            <VerticalStackLayout Spacing="10">
+                <Label Text="Agregar Nuevo Perro" FontSize="18" FontAttributes="Bold" TextColor="#FF6B6B"/>
+
+                <Entry x:Name="txtNombre" Placeholder="Nombre del perro"/>
+                <Entry x:Name="txtRaza" Placeholder="Raza"/>
+                <Entry x:Name="txtEdad" Placeholder="Edad" Keyboard="Numeric"/>
+                <Entry x:Name="txtDescripcion" Placeholder="Descripción"/>
+
+                <Button Text="Agregar Perro" 
+                        Clicked="OnAgregarClicked" 
+                        BackgroundColor="#FF6B6B" 
+                        TextColor="White"
+                        CornerRadius="8"/>
+            </VerticalStackLayout>
+        </Frame>
+
+        <!-- Lista de perros -->
+        <CollectionView x:Name="collectionPerros" Grid.Row="1">
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Frame Margin="0,5" Padding="15" CornerRadius="10" BackgroundColor="White" HasShadow="True">
+                        <Grid ColumnDefinitions="*,Auto" RowDefinitions="Auto,Auto,Auto,Auto">
+
+                            <Label Grid.Row="0" Grid.Column="0" 
+                                   Text="{Binding Nombre}" 
+                                   FontSize="18" 
+                                   FontAttributes="Bold"
+                                   TextColor="#333"/>
+
+                            <Label Grid.Row="1" Grid.Column="0" 
+                                   Text="{Binding Raza}" 
+                                   FontSize="14" 
+                                   TextColor="#666"/>
+
+                            <Label Grid.Row="2" Grid.Column="0" 
+                                   FontSize="14" 
+                                   TextColor="#666">
+                                <Label.Text>
+                                    <Binding Path="Edad" StringFormat="Edad: {0} años"/>
+                                </Label.Text>
+                            </Label>
+
+                            <Label Grid.Row="3" Grid.Column="0" 
+                                   Text="{Binding Descripcion}" 
+                                   FontSize="12" 
+                                   TextColor="#999"
+                                   Margin="0,5,0,0"/>
+
+                            <Button Grid.Row="0" Grid.Column="1" Grid.RowSpan="4"
+                                    Text="🗑️" 
+                                    Clicked="OnEliminarClicked"
+                                    CommandParameter="{Binding Id}"
+                                    BackgroundColor="#E74C3C"
+                                    TextColor="White"
+                                    WidthRequest="50"
+                                    HeightRequest="50"
+                                    CornerRadius="25"
+                                    VerticalOptions="Center"/>
+                        </Grid>
+                    </Frame>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+
+    </Grid>
+
+</ContentPage>

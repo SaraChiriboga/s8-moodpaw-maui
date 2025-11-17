@@ -1,0 +1,143 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="EmocionesCaninasMoodPaw.MainPage"
+             Title="Menú Principal">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="20">
+
+            <!-- Encabezado de bienvenida -->
+            <Frame CornerRadius="15" 
+                   Padding="20" 
+                   BackgroundColor="#4ECDC4"
+                   HasShadow="True">
+                <VerticalStackLayout>
+                    <Label x:Name="lblBienvenida" 
+                           Text="¡Bienvenido!" 
+                           FontSize="24" 
+                           FontAttributes="Bold"
+                           TextColor="White"
+                           HorizontalOptions="Center"/>
+                    <Label Text="🐾 Gestiona las emociones de tus perros" 
+                           FontSize="14" 
+                           TextColor="White"
+                           HorizontalOptions="Center"
+                           Margin="0,5,0,0"/>
+                </VerticalStackLayout>
+            </Frame>
+
+            <!-- Grid de módulos -->
+            <Grid RowDefinitions="Auto,Auto" 
+                  ColumnDefinitions="*,*" 
+                  RowSpacing="15" 
+                  ColumnSpacing="15"
+                  Margin="0,20,0,0">
+
+                <!-- Módulo Perros -->
+                <Frame Grid.Row="0" Grid.Column="0" 
+                       CornerRadius="15" 
+                       Padding="0" 
+                       BackgroundColor="White"
+                       HasShadow="True">
+                    <Button Text="🐕&#x0a;Mis Perros" 
+                            Clicked="OnPerrosClicked"
+                            BackgroundColor="#FF6B6B"
+                            TextColor="White"
+                            FontSize="16"
+                            FontAttributes="Bold"
+                            HeightRequest="120"
+                            CornerRadius="15"/>
+                </Frame>
+
+                <!-- Módulo Emociones -->
+                <Frame Grid.Row="0" Grid.Column="1" 
+                       CornerRadius="15" 
+                       Padding="0" 
+                       BackgroundColor="White"
+                       HasShadow="True">
+                    <Button Text="😊&#x0a;Emociones" 
+                            Clicked="OnEmocionesClicked"
+                            BackgroundColor="#FFB347"
+                            TextColor="White"
+                            FontSize="16"
+                            FontAttributes="Bold"
+                            HeightRequest="120"
+                            CornerRadius="15"/>
+                </Frame>
+
+                <!-- Módulo Análisis -->
+                <Frame Grid.Row="1" Grid.Column="0" 
+                       CornerRadius="15" 
+                       Padding="0" 
+                       BackgroundColor="White"
+                       HasShadow="True">
+                    <Button Text="📊&#x0a;Análisis" 
+                            Clicked="OnAnalisisClicked"
+                            BackgroundColor="#9B59B6"
+                            TextColor="White"
+                            FontSize="16"
+                            FontAttributes="Bold"
+                            HeightRequest="120"
+                            CornerRadius="15"/>
+                </Frame>
+
+                <!-- Módulo Recomendaciones -->
+                <Frame Grid.Row="1" Grid.Column="1" 
+                       CornerRadius="15" 
+                       Padding="0" 
+                       BackgroundColor="White"
+                       HasShadow="True">
+                    <Button Text="💡&#x0a;Recomendaciones" 
+                            Clicked="OnRecomendacionesClicked"
+                            BackgroundColor="#2ECC71"
+                            TextColor="White"
+                            FontSize="16"
+                            FontAttributes="Bold"
+                            HeightRequest="120"
+                            CornerRadius="15"/>
+                </Frame>
+
+            </Grid>
+
+            <!-- Información adicional -->
+            <Frame CornerRadius="10" 
+                   Padding="15" 
+                   BackgroundColor="#F0F0F0"
+                   HasShadow="False"
+                   Margin="0,20,0,0">
+                <VerticalStackLayout>
+                    <Label Text="📱 Características:" 
+                           FontSize="16" 
+                           FontAttributes="Bold"
+                           TextColor="#333"/>
+                    <Label Text="• Registra y gestiona tus perros" 
+                           FontSize="13" 
+                           TextColor="#666"
+                           Margin="0,5,0,0"/>
+                    <Label Text="• Monitorea estados emocionales" 
+                           FontSize="13" 
+                           TextColor="#666"/>
+                    <Label Text="• Análisis de patrones de comportamiento" 
+                           FontSize="13" 
+                           TextColor="#666"/>
+                    <Label Text="• Recibe recomendaciones personalizadas" 
+                           FontSize="13" 
+                           TextColor="#666"/>
+                </VerticalStackLayout>
+            </Frame>
+
+            <!-- Botón cerrar sesión -->
+            <Button Text="Cerrar Sesión" 
+                    Clicked="OnCerrarSesionClicked"
+                    BackgroundColor="#95A5A6"
+                    TextColor="White"
+                    FontSize="16"
+                    CornerRadius="10"
+                    Margin="0,20,0,20"
+                    HeightRequest="45"/>
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>

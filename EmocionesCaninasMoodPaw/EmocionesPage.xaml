@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="EmocionesCaninasMoodPaw.EmocionesPage"
+             Title="Registro de Emociones">
+
+    <Grid RowDefinitions="Auto,*" Padding="15" RowSpacing="15">
+
+        <!-- Formulario -->
+        <Frame Grid.Row="0" CornerRadius="10" Padding="15" BackgroundColor="White" HasShadow="True">
+            <VerticalStackLayout Spacing="10">
+                <Label Text="Registrar Estado Emocional" FontSize="18" FontAttributes="Bold" TextColor="#FFB347"/>
+
+                <Label Text="Seleccionar Perro:" FontSize="14"/>
+                <Picker x:Name="pickerPerros" Title="Seleccione un perro"/>
+
+                <Label Text="Estado Emocional:" FontSize="14" Margin="0,10,0,0"/>
+                <Picker x:Name="pickerEstado" Title="Seleccione un estado">
+                    <Picker.ItemsSource>
+                        <x:Array Type="{x:Type x:String}">
+                            <x:String>😊 Feliz</x:String>
+                            <x:String>😢 Triste</x:String>
+                            <x:String>😰 Ansioso</x:String>
+                            <x:String>😌 Calmado</x:String>
+                            <x:String>😫 Estresado</x:String>
+                            <x:String>😴 Somnoliento</x:String>
+                            <x:String>🤗 Juguetón</x:String>
+                            <x:String>😠 Agresivo</x:String>
+                        </x:Array>
+                    </Picker.ItemsSource>
+                </Picker>
+
+                <Label Text="Intensidad (1-10):" FontSize="14" Margin="0,10,0,0"/>
+                <Slider x:Name="sliderIntensidad" Minimum="1" Maximum="10" Value="5"/>
+                <Label x:Name="lblIntensidad" Text="5" FontSize="16" FontAttributes="Bold" HorizontalOptions="Center"/>
+
+                <Entry x:Name="txtObservaciones" Placeholder="Observaciones (opcional)" Margin="0,10,0,0"/>
+
+                <Button Text="Registrar Emoción" 
+                        Clicked="OnRegistrarClicked" 
+                        BackgroundColor="#FFB347" 
+                        TextColor="White"
+                        CornerRadius="8"/>
+            </VerticalStackLayout>
+        </Frame>
+
+        <!-- Lista de emociones -->
+        <CollectionView x:Name="collectionEmociones" Grid.Row="1">
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Frame Margin="0,5" Padding="15" CornerRadius="10" BackgroundColor="White" HasShadow="True">
+                        <Grid ColumnDefinitions="*,Auto" RowDefinitions="Auto,Auto,Auto,Auto">
+
+                            <Label Grid.Row="0" Grid.Column="0" 
+                                   Text="{Binding PerroNombre}" 
+                                   FontSize="16" 
+                                   FontAttributes="Bold"
+                                   TextColor="#333"/>
+
+                            <Label Grid.Row="1" Grid.Column="0" 
+                                   Text="{Binding EstadoEmocional}" 
+                                   FontSize="18" 
+                                   TextColor="#FFB347"
+                                   FontAttributes="Bold"/>
+
+                            <Label Grid.Row="2" Grid.Column="0" 
+                                   Text="{Binding Fecha, StringFormat='📅 {0:dd/MM/yyyy HH:mm}'}"
+                                   FontSize="13" 
+                                   TextColor="#666"/>
+
+                            <Label Grid.Row="3" Grid.Column="0" 
+                                   Text="{Binding Intensidad, StringFormat='Intensidad: {0}/10'}"
+                                   FontSize="13" 
+                                   TextColor="#999"/>
+
+                            <Button Grid.Row="0" Grid.Column="1" Grid.RowSpan="4"
+                                    Text="🗑️" 
+                                    Clicked="OnEliminarClicked"
+                                    CommandParameter="{Binding Id}"
+                                    BackgroundColor="#E74C3C"
+                                    TextColor="White"
+                                    WidthRequest="50"
+                                    HeightRequest="50"
+                                    CornerRadius="25"
+                                    VerticalOptions="Center"/>
+                        </Grid>
+                    </Frame>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+
+    </Grid>
+
+</ContentPage>

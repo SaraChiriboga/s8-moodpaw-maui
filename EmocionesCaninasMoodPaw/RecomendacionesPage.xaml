@@ -1,0 +1,132 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="EmocionesCaninasMoodPaw.RecomendacionesPage"
+             Title="Recomendaciones">
+
+    <Grid RowDefinitions="Auto,Auto,*" Padding="15" RowSpacing="15">
+
+        <!-- Botón generar recomendaciones -->
+        <Frame Grid.Row="0" CornerRadius="10" Padding="15" BackgroundColor="White" HasShadow="True">
+            <VerticalStackLayout Spacing="10">
+                <Label Text="🤖 Generar Recomendaciones Automáticas" FontSize="18" FontAttributes="Bold" TextColor="#2ECC71"/>
+                <Label Text="Basado en el análisis emocional de tus perros" FontSize="13" TextColor="#666"/>
+                <Button Text="Generar Recomendaciones" 
+                        Clicked="OnGenerarRecomendacionesClicked" 
+                        BackgroundColor="#2ECC71" 
+                        TextColor="White"
+                        CornerRadius="8"/>
+            </VerticalStackLayout>
+        </Frame>
+
+        <!-- Formulario manual -->
+        <Frame Grid.Row="1" CornerRadius="10" Padding="15" BackgroundColor="White" HasShadow="True">
+            <VerticalStackLayout Spacing="10">
+                <Label Text="➕ Agregar Recomendación Manual" FontSize="16" FontAttributes="Bold" TextColor="#2ECC71"/>
+
+                <Picker x:Name="pickerPerros" Title="Seleccione un perro"/>
+                <Picker x:Name="pickerTipo" Title="Tipo de recomendación">
+                    <Picker.ItemsSource>
+                        <x:Array Type="{x:Type x:String}">
+                            <x:String>Actividad</x:String>
+                            <x:String>Alimentación</x:String>
+                            <x:String>Entrenamiento</x:String>
+                            <x:String>Cuidado</x:String>
+                            <x:String>Salud</x:String>
+                        </x:Array>
+                    </Picker.ItemsSource>
+                </Picker>
+
+                <Entry x:Name="txtTitulo" Placeholder="Título de la recomendación"/>
+                <Editor x:Name="txtDescripcion" Placeholder="Descripción detallada" HeightRequest="80"/>
+
+                <Button Text="Agregar Recomendación" 
+                        Clicked="OnAgregarManualClicked" 
+                        BackgroundColor="#27AE60" 
+                        TextColor="White"
+                        CornerRadius="8"/>
+            </VerticalStackLayout>
+        </Frame>
+
+        <!-- Lista de recomendaciones -->
+        <CollectionView x:Name="collectionRecomendaciones" Grid.Row="2">
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Frame Margin="0,5" Padding="15" CornerRadius="10" BackgroundColor="White" HasShadow="True">
+                        <Grid ColumnDefinitions="*,Auto" RowDefinitions="Auto,Auto,Auto,Auto,Auto">
+
+                            <!-- Nombre del perro -->
+                            <Label Grid.Row="0" Grid.Column="0" 
+                                   Text="{Binding PerroNombre}" 
+                                   FontSize="14" 
+                                   FontAttributes="Bold"
+                                   TextColor="#2ECC71"/>
+
+                            <!-- Tipo -->
+                            <Frame Grid.Row="1" Grid.Column="0" 
+                                   Padding="8,4" 
+                                   BackgroundColor="#E8F5E9" 
+                                   CornerRadius="5"
+                                   HasShadow="False"
+                                   HorizontalOptions="Start"
+                                   Margin="0,5,0,5">
+                                <Label Text="{Binding TipoRecomendacion}" 
+                                       FontSize="11" 
+                                       TextColor="#27AE60"
+                                       FontAttributes="Bold"/>
+                            </Frame>
+
+                            <!-- Título -->
+                            <Label Grid.Row="2" Grid.Column="0" 
+                                   Text="{Binding Titulo}" 
+                                   FontSize="16" 
+                                   FontAttributes="Bold"
+                                   TextColor="#333"/>
+
+                            <!-- Descripción -->
+                            <Label Grid.Row="3" Grid.Column="0" 
+                                   Text="{Binding Descripcion}" 
+                                   FontSize="13" 
+                                   TextColor="#666"
+                                   Margin="0,5,0,0"/>
+
+                            <!-- Fecha -->
+                            <Label Grid.Row="4" Grid.Column="0" 
+                                   FontSize="11" 
+                                   TextColor="#999"
+                                   Margin="0,5,0,0">
+                                <Label.Text>
+                                    <Binding Path="FechaCreacion" StringFormat="📅 {0:dd/MM/yyyy}"/>
+                                </Label.Text>
+                            </Label>
+
+                            <!-- Botones de acción -->
+                            <VerticalStackLayout Grid.Row="0" Grid.Column="1" Grid.RowSpan="5" Spacing="10" VerticalOptions="Center">
+                                <Button Text="{Binding AplicadaTexto}" 
+                                        Clicked="OnMarcarAplicadaClicked"
+                                        CommandParameter="{Binding Id}"
+                                        BackgroundColor="{Binding AplicadaColor}"
+                                        TextColor="White"
+                                        WidthRequest="50"
+                                        HeightRequest="50"
+                                        CornerRadius="25"
+                                        FontSize="20"/>
+
+                                <Button Text="🗑️" 
+                                        Clicked="OnEliminarClicked"
+                                        CommandParameter="{Binding Id}"
+                                        BackgroundColor="#E74C3C"
+                                        TextColor="White"
+                                        WidthRequest="50"
+                                        HeightRequest="50"
+                                        CornerRadius="25"/>
+                            </VerticalStackLayout>
+                        </Grid>
+                    </Frame>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+
+    </Grid>
+
+</ContentPage>

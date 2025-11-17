@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="EmocionesCaninasMoodPaw.AnalisisPage"
+             Title="Análisis Emocional">
+
+    <ScrollView Padding="15">
+        <VerticalStackLayout Spacing="15">
+
+            <!-- Selector de perro -->
+            <Frame CornerRadius="10" Padding="15" BackgroundColor="White" HasShadow="True">
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="Seleccionar Perro para Análisis" FontSize="18" FontAttributes="Bold" TextColor="#9B59B6"/>
+                    <Picker x:Name="pickerPerrosAnalisis" Title="Seleccione un perro" SelectedIndexChanged="OnPerroSeleccionado"/>
+                    <Button Text="Analizar" 
+                            Clicked="OnAnalizarClicked" 
+                            BackgroundColor="#9B59B6" 
+                            TextColor="White"
+                            CornerRadius="8"/>
+                </VerticalStackLayout>
+            </Frame>
+
+            <!-- Resumen general -->
+            <Frame x:Name="frameResumen" CornerRadius="10" Padding="15" BackgroundColor="White" HasShadow="True" IsVisible="False">
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="📊 Resumen General" FontSize="18" FontAttributes="Bold" TextColor="#9B59B6"/>
+                    <Label x:Name="lblTotalRegistros" FontSize="14" TextColor="#666"/>
+                    <Label x:Name="lblPromedioIntensidad" FontSize="14" TextColor="#666"/>
+                    <Label x:Name="lblPeriodoAnalisis" FontSize="14" TextColor="#666"/>
+                </VerticalStackLayout>
+            </Frame>
+
+            <!-- Estado emocional predominante -->
+            <Frame x:Name="framePredominante" CornerRadius="10" Padding="15" BackgroundColor="White" HasShadow="True" IsVisible="False">
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="🎯 Estado Predominante" FontSize="18" FontAttributes="Bold" TextColor="#9B59B6"/>
+                    <Label x:Name="lblEstadoPredominante" FontSize="24" FontAttributes="Bold" HorizontalOptions="Center" TextColor="#FFB347"/>
+                    <Label x:Name="lblPorcentajePredominante" FontSize="14" TextColor="#666" HorizontalOptions="Center"/>
+                </VerticalStackLayout>
+            </Frame>
+
+            <!-- Distribución de emociones -->
+            <Frame x:Name="frameDistribucion" CornerRadius="10" Padding="15" BackgroundColor="White" HasShadow="True" IsVisible="False">
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="📈 Distribución de Emociones" FontSize="18" FontAttributes="Bold" TextColor="#9B59B6"/>
+                    <CollectionView x:Name="collectionDistribucion">
+                        <CollectionView.ItemTemplate>
+                            <DataTemplate>
+                                <Grid ColumnDefinitions="*,Auto" Padding="5">
+                                    <Label Grid.Column="0" Text="{Binding Estado}" FontSize="14" TextColor="#333"/>
+                                    <Label Grid.Column="1" Text="{Binding Porcentaje, StringFormat='{0:F1}%'}" FontSize="14" FontAttributes="Bold" TextColor="#9B59B6"/>
+                                </Grid>
+                            </DataTemplate>
+                        </CollectionView.ItemTemplate>
+                    </CollectionView>
+                </VerticalStackLayout>
+            </Frame>
+
+            <!-- Tendencias -->
+            <Frame x:Name="frameTendencias" CornerRadius="10" Padding="15" BackgroundColor="White" HasShadow="True" IsVisible="False">
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="📉 Tendencias Recientes" FontSize="18" FontAttributes="Bold" TextColor="#9B59B6"/>
+                    <Label x:Name="lblTendenciaIntensidad" FontSize="14" TextColor="#666"/>
+                    <Label x:Name="lblUltimasEmociones" FontSize="14" TextColor="#666"/>
+                </VerticalStackLayout>
+            </Frame>
+
+            <!-- Recomendación basada en análisis -->
+            <Frame x:Name="frameRecomendacion" CornerRadius="10" Padding="15" BackgroundColor="#E8F5E9" HasShadow="True" IsVisible="False">
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="💡 Recomendación" FontSize="18" FontAttributes="Bold" TextColor="#2ECC71"/>
+                    <Label x:Name="lblRecomendacionAnalisis" FontSize="14" TextColor="#27AE60"/>
+                </VerticalStackLayout>
+            </Frame>
+
+            <!-- Mensaje sin datos -->
+            <Frame x:Name="frameSinDatos" CornerRadius="10" Padding="20" BackgroundColor="#FFF9E6" HasShadow="False" IsVisible="False">
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="ℹ️ Sin Datos" FontSize="18" FontAttributes="Bold" TextColor="#856404" HorizontalOptions="Center"/>
+                    <Label Text="No hay suficientes registros emocionales para realizar un análisis. Comience registrando las emociones de su perro." 
+                           FontSize="14" 
+                           TextColor="#856404"
+                           HorizontalOptions="Center"
+                           HorizontalTextAlignment="Center"/>
+                </VerticalStackLayout>
+            </Frame>
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>
