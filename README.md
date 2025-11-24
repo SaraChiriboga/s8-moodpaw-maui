@@ -1,4 +1,4 @@
-# 🐾 EmocionesCaninasMoodPaw
+# 🐾 MoodPaw - Emociones Caninas
 
 **Aplicación móvil para el monitoreo y análisis de estados emocionales en perritos.**
 
